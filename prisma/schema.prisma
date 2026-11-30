@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  REVIEW
+  PLANNED
+  IN_PROGRESS
+  DONE
+  CLOSED
+}
+
+enum Source {
+  WIDGET
+  BOARD
+}
+
+// Each user owns one board, public at /f/<slug> and reachable from the widget.
+model User {
+  id           Int        @id @default(autoincrement())
+  email        String     @unique
+  passwordHash String
+  boardName    String
+  slug         String     @unique
+  accent       String     @default("violet")
+  createdAt    DateTime   @default(now())
+  feedback     Feedback[]
+}
+
+// One idea / request / bug report on a board.
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title     String
+  details   String?
+  email     String?
+  pageUrl   String?
+  source    Source   @default(BOARD)
+  status    Status   @default(REVIEW)
+  createdAt DateTime @default(now())
+  votes     Vote[]
+
+  @@index([ownerId, createdAt])
+}
+
+// voterId is an anonymous browser id (cookie), so visitors can vote without an account.
+model Vote {
+  id         Int      @id @default(autoincrement())
+  feedbackId Int
+  feedback   Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  voterId    String
+  createdAt  DateTime @default(now())
+
+  @@unique([feedbackId, voterId])
+}

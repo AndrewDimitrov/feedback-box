@@ -1,26 +1,50 @@
 @import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default;
+}
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Feedback Box brand: lavender + ink with a coral pop. Light only, on purpose. */
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.5% 0.012 290);
+  --color-base-300: oklch(92% 0.025 290);
+  --color-base-content: oklch(19% 0.025 285);
+  --color-primary: oklch(19% 0.025 285);
+  --color-primary-content: oklch(98% 0.01 290);
+  --color-secondary: oklch(85% 0.085 292);
+  --color-secondary-content: oklch(19% 0.025 285);
+  --color-accent: oklch(70% 0.18 35);
+  --color-accent-content: oklch(19% 0.025 285);
+  --color-neutral: oklch(19% 0.025 285);
+  --color-neutral-content: oklch(98% 0.01 290);
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+  --font-hand: var(--font-caveat);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* "Sticker" look: ink outline + hard offset shadow. */
+@utility sticker {
+  border: 2px solid var(--color-base-content);
+  box-shadow: 4px 4px 0 0 var(--color-base-content);
+}
+@utility sticker-sm {
+  border: 2px solid var(--color-base-content);
+  box-shadow: 2px 2px 0 0 var(--color-base-content);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
